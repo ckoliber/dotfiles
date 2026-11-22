@@ -65,7 +65,7 @@ packages_windows() {
 
 packages_linux() {
   local pm repo name key rpm source install ssh=openssh docker=docker editor=codium repodir=/etc/yum.repos.d
-  for pm in apt dnf zypper pacman; do has "$pm" && break; done
+  for pm in apt dnf zypper pacman apk; do has "$pm" && break; done
   has "$pm" || { echo "Unsupported Linux package manager" >&2 && exit 1; }
 
   case $pm in
@@ -74,6 +74,8 @@ packages_linux() {
   zypper) install=(zypper --non-interactive --gpg-auto-import-keys install) repodir=/etc/zypp/repos.d ;;
   # Arch ships mise in its own repos, and VSCodium's open source build as `code`
   pacman) install=(pacman -Syu --needed --noconfirm) editor=code ;;
+  # Alpine ships mise in its own repos, and no VSCodium build for musl
+  apk) install=(apk add --update-cache) ssh=openssh-client editor= ;;
   esac
 
   # Elsewhere mise and VSCodium come from their own repos: name, apt signing key, rpm .repo file, apt source
@@ -81,7 +83,7 @@ packages_linux() {
     "mise https://mise.jdx.dev/gpg-key.pub https://mise.jdx.dev/rpm/mise.repo https://mise.jdx.dev/deb stable main"
     "vscodium https://repo.vscodium.dev/vscodium.gpg https://repo.vscodium.dev/vscodium.repo https://repo.vscodium.dev/deb vscodium main"
   )
-  [ "$pm" = pacman ] || for repo in "${repos[@]}"; do
+  [ "$pm" = pacman ] || [ "$pm" = apk ] || for repo in "${repos[@]}"; do
     read -r name key rpm source <<<"$repo"
     [ -n "$DESKTOP" ] || [ "$name" = mise ] || continue
     if [ "$pm" = apt ]; then
@@ -94,7 +96,7 @@ packages_linux() {
   [ "$pm" != apt ] || sudo apt-get update
 
   local packages=(git bash curl wget "$ssh" mise)
-  [ -z "$DESKTOP" ] || packages+=(alacritty mpv "$editor")
+  [ -z "$DESKTOP" ] || packages+=(alacritty mpv ${editor:+"$editor"})
   # The distro's Docker conflicts with an existing docker-ce, so leave that one alone
   [ -z "$DESKTOP" ] || has docker || packages+=("$docker")
   sudo "${install[@]}" "${packages[@]}"

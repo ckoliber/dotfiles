@@ -104,6 +104,10 @@
   // Python
   // ======================================================
   "ruff.configurationPreference": "filesystemFirst",
+  "ruff.configuration": {
+    "line-length": 240,
+    "indent-width": 2
+  },
   "[python]": {
     "editor.defaultFormatter": "charliermarsh.ruff"
   },
