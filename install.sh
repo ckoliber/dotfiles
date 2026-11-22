@@ -153,14 +153,7 @@ desktop_linux() {
   link vscode/keybindings.json "$user/keybindings.json"
   ! has "$codium" || sed 's/\r$//; s/^/--install-extension /' "$DOTFILES/vscode/extensions.txt" | xargs "$codium" --force
 
-  [[ "${XDG_CURRENT_DESKTOP:-}" == *GNOME* ]] || { echo "Quake mode needs GNOME, skipping" >&2 && return; }
-  local favorites
-  favorites=$(gsettings get org.gnome.shell favorite-apps | sed -E "s/@as //; s/'Alacritty\.desktop',? ?//; s/^\[/['Alacritty.desktop', /; s/, \]$/]/")
-  gsettings set org.gnome.shell favorite-apps "$favorites"
-  gsettings set org.gnome.shell.keybindings switch-to-application-1 "['<Control>1']"
-  # Ubuntu's dock replaces the shell's app hotkeys with its own
-  ! gsettings writable org.gnome.shell.extensions.dash-to-dock app-hotkey-1 >/dev/null 2>&1 ||
-    gsettings set org.gnome.shell.extensions.dash-to-dock app-hotkey-1 "['<Control>1']"
+  "$DOTFILES/alacritty/quake.sh"
 }
 
 desktop_osx() {
