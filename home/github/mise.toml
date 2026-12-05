@@ -1,6 +1,7 @@
 [env]
 GH_HOST = "github.com"
 GH_CONFIG_DIR = "{{config_root}}/.config/gh"
+GIT_SSH_COMMAND = "ssh -i {{config_root}}/.config/ssh/id_ed25519 -o IdentitiesOnly=yes"
 
 [tools]
 gh = "2.92.0"

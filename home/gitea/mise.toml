@@ -2,6 +2,7 @@
 GITEA_CLI_HOST = "https://git.ckoliber.dev"
 GITEA_CLI_DATA_DIR = "{{config_root}}/.config/gt/data"
 GITEA_CLI_CONFIG_DIR = "{{config_root}}/.config/gt"
+GIT_SSH_COMMAND = "ssh -i {{config_root}}/.config/ssh/id_ed25519 -o IdentitiesOnly=yes"
 
 [tools]
 "forgejo:gitea/cli" = { api_url = "https://gitea.com/api/v1", version = "2.0.0", bin = "gt" }

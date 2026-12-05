@@ -1,6 +1,7 @@
 [env]
 GITLAB_HOST = "https://gitlab.com"
 GLAB_CONFIG_DIR = "{{config_root}}/.config/glab"
+GIT_SSH_COMMAND = "ssh -i {{config_root}}/.config/ssh/id_ed25519 -o IdentitiesOnly=yes"
 
 [tools]
 glab = "1.131.0"
