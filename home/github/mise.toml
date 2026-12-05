@@ -5,15 +5,19 @@ GIT_SSH_COMMAND = "ssh -i {{config_root}}/.config/ssh/id_ed25519 -o IdentitiesOn
 
 [tools]
 gh = "2.92.0"
+age = "1.4.0"
+sops = "3.13.3"
 
 [tasks.setup]
-description = "Log in to GitHub and set up this machine's SSH key and the git identity from the account"
+description = "Log in to GitHub, set up age and SSH keys and git identity"
 shell = "bash -euo pipefail -c"
 run = """
+age="{{config_root}}/.config/sops/age.txt"
 key="{{config_root}}/.config/ssh/id_ed25519"
 gitconfig="{{config_root}}/.config/git/config"
 gh auth status >/dev/null 2>&1 || gh auth login --web --git-protocol ssh --skip-ssh-key --scopes admin:public_key,admin:ssh_signing_key
-mkdir -p "$(dirname "$key")" "$(dirname "$gitconfig")"
+mkdir -p "$(dirname "$age")" "$(dirname "$key")" "$(dirname "$gitconfig")"
+[ -f "$age" ] || age-keygen -pq -o "$age" 2>/dev/null
 [ -f "$key" ] || ssh-keygen -q -t ed25519 -N "" -C "$(hostname)" -f "$key"
 pub=$(cut -d' ' -f1,2 "$key.pub")
 scopes=$(gh auth status 2>&1)
@@ -25,4 +29,6 @@ git config -f "$gitconfig" user.email "$(gh api user --jq '"\\(.id)+\\(.login)@u
 git config -f "$gitconfig" user.signingkey "$key"
 git config -f "$gitconfig" core.sshCommand "ssh -i $key -o IdentitiesOnly=yes"
 git config --global "includeIf.gitdir:{{config_root}}/.path" "$gitconfig"
+mise set --file "{{config_root}}/.config/mise.toml" SOPS_AGE_KEY_FILE="$age"
+age-keygen -y "$age" | mise set --file "{{config_root}}/.config/mise.toml" --stdin SOPS_AGE_RECIPIENTS
 """
