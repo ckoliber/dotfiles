@@ -1,21 +1,50 @@
 # Dotfiles
 
-Personal development environment for Windows, Linux and macOS.
+Personal development environment for Windows, Linux, macOS and Termux.
+
+`install.sh` installs the packages (mise, git, OpenSSH, plus Alacritty, VSCodium, Docker and Brave on desktops), links the configs from `home/` into `$HOME`, and installs the mise tools. Containers and display-less machines get the CLI setup only.
 
 ## Install
 
-```bash
-git clone https://github.com/ckoliber/dotfiles.git
-bash dotfiles/install.sh
+Run the command for your platform, then open a new terminal. Rerun it to update.
+
+### Windows
+
+In PowerShell as Administrator:
+
+```powershell
+winget install -e --disable-interactivity Git.Git --custom "/o:SSHOption=ExternalOpenSSH"; & "$env:ProgramFiles\Git\bin\bash.exe" -lc 'git clone https://github.com/ckoliber/dotfiles.git ~/dotfiles || git -C ~/dotfiles pull; bash ~/dotfiles/install.sh'
 ```
 
-Rerun both to update. In Codespaces and Dev Containers, set this repo as your dotfiles repo (CLI setup only).
+### Linux
 
-- **Windows:** first install Git Bash, then run the above from Git Bash as **Administrator**:
-  ```powershell
-  winget install -e --disable-interactivity Git.Git --custom "/o:SSHOption=ExternalOpenSSH"
-  ```
-- **macOS:** to swap Command and Control, go to **System Settings → Keyboard → Modifier Keys**.
+Needs `git`.
+
+```bash
+git clone https://github.com/ckoliber/dotfiles.git ~/dotfiles || git -C ~/dotfiles pull; bash ~/dotfiles/install.sh
+```
+
+### macOS
+
+The first `git` run prompts to install the Command Line Tools.
+
+```bash
+git clone https://github.com/ckoliber/dotfiles.git ~/dotfiles || git -C ~/dotfiles pull; bash ~/dotfiles/install.sh
+```
+
+To swap Command and Control, go to **System Settings → Keyboard → Modifier Keys**.
+
+### Termux
+
+Sets up Debian in proot-distro and runs the Linux install inside it. Termux then always boots into Debian; open a Failsafe session to skip that.
+
+```bash
+pkg install -y proot-distro && { proot-distro login debian -- true 2>/dev/null || proot-distro install debian; } && proot-distro login debian -- bash -c 'apt-get update && apt-get install -y git curl ca-certificates && { git clone https://github.com/ckoliber/dotfiles.git ~/dotfiles || git -C ~/dotfiles pull; } && bash ~/dotfiles/install.sh' && { grep -qx 'exec proot-distro login debian' ~/.bashrc 2>/dev/null || echo 'exec proot-distro login debian' >> ~/.bashrc; }
+```
+
+### Codespaces and Dev Containers
+
+Set this repo as your dotfiles repo; `install.sh` runs automatically.
 
 ## Orgs
 

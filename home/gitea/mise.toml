@@ -31,3 +31,8 @@ git config --global "includeIf.gitdir:{{config_root}}/.path" "$gitconfig"
 mise set --file "{{config_root}}/.config/mise.toml" SOPS_AGE_KEY_FILE="$age"
 age-keygen -y "$age" | mise set --file "{{config_root}}/.config/mise.toml" --stdin SOPS_AGE_RECIPIENTS
 """
+
+[tasks.verify]
+description = "Sign a Gitea SSH key verification token"
+usage = 'arg "<token>" help="Token shown in the Verify dialog"'
+run = 'printf %s "$usage_token" | ssh-keygen -Y sign -n gitea -f "{{config_root}}/.config/ssh/id_ed25519"'
