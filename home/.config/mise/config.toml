@@ -10,6 +10,7 @@ tmux = { version = "3.8", os = ["linux", "macos"] }
 codex = "0.166.0"
 claude = "2.1.308"
 opencode = "1.17.17"
+bitwarden = "2026.11.2"
 kubelogin = "1.36.1"
 kubectl = "1.36.1"
 k9s = "0.50.18"
@@ -17,3 +18,19 @@ k9s = "0.50.18"
 [settings]
 experimental = true
 trusted_config_paths = ["~/github", "~/gitea", "~/gitlab"]
+
+[tasks.unlock]
+description = "Load Bitwarden SSH keys into the agent for 8 hours"
+shell = "bash -euo pipefail -c"
+run = """
+if ! bw login --check >/dev/null 2>&1; then
+  bw config server https://secret.ckoliber.dev
+  bw login --sso
+fi
+export BW_SESSION=$(bw unlock --raw)
+bw sync >/dev/null
+bw list items | jq -c '.[] | select(.type == 5) | .sshKey.privateKey' | while read -r key; do
+  jq -r . <<<"$key" | ssh-add -t 8h -
+done
+bw lock >/dev/null
+"""

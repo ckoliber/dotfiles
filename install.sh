@@ -170,37 +170,6 @@ desktop_osx() {
   open -g -a Hammerspoon
 }
 
-agent_windows() {
-  powershell -NoProfile -Command 'Set-Service ssh-agent -StartupType Automatic; Start-Service ssh-agent'
-  # Git outside Git Bash (e.g. VSCodium) must use Windows OpenSSH too
-  setx GIT_SSH 'C:\Program Files\OpenSSH\ssh.exe' >/dev/null
-}
-
-agent_linux() {
-  # Containers without systemd get the host's agent forwarded instead
-  systemctl --user show-environment >/dev/null 2>&1 || return 0
-  # The unit publishes its socket to the session, so terminals and desktop apps started from it get SSH_AUTH_SOCK
-  mkdir -p "$HOME/.config/systemd/user"
-  printf '%s\n' \
-    '[Unit]' \
-    'Description=SSH key agent' \
-    '' \
-    '[Service]' \
-    'ExecStartPre=-/bin/rm -f %t/ssh-agent.socket' \
-    'ExecStart=/usr/bin/ssh-agent -D -a %t/ssh-agent.socket' \
-    'ExecStartPost=/usr/bin/systemctl --user set-environment SSH_AUTH_SOCK=%t/ssh-agent.socket' \
-    'ExecStopPost=/usr/bin/systemctl --user unset-environment SSH_AUTH_SOCK' \
-    '' \
-    '[Install]' \
-    'WantedBy=default.target' >"$HOME/.config/systemd/user/ssh-agent.service"
-  systemctl --user daemon-reload
-  systemctl --user enable --now ssh-agent
-}
-
-agent_osx() {
-  : # launchd already runs it for every login session
-}
-
 # home/ mirrors $HOME: *.tpl files are rendered, everything else is linked; then the global and per-org mise tools
 home() {
   local dir
@@ -224,6 +193,5 @@ home() {
 
 "packages_$OS"
 [ -z "$DESKTOP" ] || "desktop_$OS"
-"agent_$OS"
 home
 echo "Dotfiles installed, open a new terminal to load them."
