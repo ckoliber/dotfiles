@@ -1,5 +1,3 @@
--- Quake mode: Cmd+1 (Ctrl+1 with swapped modifiers) shows Alacritty on the top half of the current screen,
--- or minimizes it when focused, since Hammerspoon takes the key before Alacritty sees it
 hs.autoLaunch(true)
 
 hs.hotkey.bind({ "cmd" }, "1", function()
@@ -12,8 +10,8 @@ hs.hotkey.bind({ "cmd" }, "1", function()
   hs.application.launchOrFocus("Alacritty")
   hs.timer.waitUntil(function()
     app = hs.application.get("Alacritty")
-    return app and app:mainWindow()
+    return app and app:allWindows()[1]
   end, function()
-    app:mainWindow():unminimize():focus():setFrame({ x = screen.x, y = screen.y, w = screen.w, h = screen.h / 2 }, 0)
+    app:allWindows()[1]:unminimize():focus():setFrame({ x = screen.x, y = screen.y, w = screen.w, h = screen.h / 2 }, 0)
   end, 0.05)
 end)
