@@ -48,7 +48,7 @@ program = "/bin/bash"
 {%- elif os() == "osx" %}
 program = "/opt/homebrew/bin/bash"
 {%- endif %}
-args = ["--login"]
+args = ["--login", "-c", "command -v tmux >/dev/null && exec tmux new-session -A -s main; exec bash --login"]
 
 [font]
 normal = { family = "MesloLGM Nerd Font" }
