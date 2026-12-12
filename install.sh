@@ -96,7 +96,7 @@ packages_linux() {
   [ "$pm" != apt ] || sudo apt-get update
 
   local packages=(git bash curl wget "$ssh" mise)
-  [ -z "$DESKTOP" ] || packages+=(alacritty mpv ${editor:+"$editor"})
+  [ -z "$DESKTOP" ] || packages+=(alacritty xdotool mpv ${editor:+"$editor"})
   # The distro's Docker conflicts with an existing docker-ce, so leave that one alone
   [ -z "$DESKTOP" ] || has docker || packages+=("$docker")
   sudo "${install[@]}" "${packages[@]}"
