@@ -107,7 +107,6 @@ packages_linux() {
 
 packages_osx() {
   export PATH="/opt/homebrew/bin:$PATH" HOMEBREW_NO_ASK=1 HOMEBREW_NO_INSTALL_UPGRADE=1
-  has brew || NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
   brew install git bash curl wget openssh mise
 
   [ -n "$DESKTOP" ] || return 0
