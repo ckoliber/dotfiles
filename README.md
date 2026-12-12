@@ -33,8 +33,6 @@ git clone https://github.com/ckoliber/dotfiles.git ~/dotfiles || git -C ~/dotfil
 bash ~/dotfiles/install.sh
 ```
 
-To swap Command and Control, go to **System Settings → Keyboard → Modifier Keys**.
-
 ### Termux
 
 Run `debian` afterwards to enter Debian.

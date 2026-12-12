@@ -164,6 +164,11 @@ desktop_osx() {
   ! has codium || sed 's/\r$//; s/^/--install-extension /' "$DOTFILES/vscode/extensions.txt" | xargs codium --force
   xattr -r -d com.apple.quarantine /Applications/Alacritty.app 2>/dev/null || true
 
+  # Swap Control and Command on the built-in keyboard, from the next login
+  local pair='<dict><key>HIDKeyboardModifierMappingSrc</key><integer>%d</integer><key>HIDKeyboardModifierMappingDst</key><integer>%d</integer></dict>'
+  defaults -currentHost write -g com.apple.keyboard.modifiermapping.0-0-0 \
+    "<array>$(printf "$pair" 0x7000000e0 0x7000000e3 0x7000000e3 0x7000000e0 0x7000000e4 0x7000000e7 0x7000000e7 0x7000000e4)</array>"
+
   link alacritty/quake.lua "$HOME/.hammerspoon/init.lua"
   killall Hammerspoon 2>/dev/null || true
   open -g -a Hammerspoon

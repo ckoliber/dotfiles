@@ -30,13 +30,13 @@ bindings = [
   { key = "X", mods = "Command", chars = "\u0018" },       # Ctrl+X  cut
   { key = "Y", mods = "Command", chars = "\u0019" },       # Ctrl+Y  yank
   { key = "Z", mods = "Command", chars = "\u001A" },       # Ctrl+Z  SIGTSTP
-  { key = "C", mods = "Command|Shift", action = "Copy" },     # Copy
-  { key = "V", mods = "Command|Shift", action = "Paste" },    # Paste
-  { key = "`", mods = "Command|Shift", action = "Minimize" }, # Min
+  { key = "1", mods = "Command", action = "Minimize" },    # Min
+  { key = "C", mods = "Command|Shift", action = "Copy" },  # Copy
+  { key = "V", mods = "Command|Shift", action = "Paste" }, # Paste
 {%- else %}
-  { key = "C", mods = "Control|Shift", action = "Copy" },     # Copy
-  { key = "V", mods = "Control|Shift", action = "Paste" },    # Paste
-  { key = "`", mods = "Control|Shift", action = "Minimize" }, # Min
+  { key = "1", mods = "Control", action = "Minimize" },    # Min
+  { key = "C", mods = "Control|Shift", action = "Copy" },  # Copy
+  { key = "V", mods = "Control|Shift", action = "Paste" }, # Paste
 {%- endif %}
 ]
 
