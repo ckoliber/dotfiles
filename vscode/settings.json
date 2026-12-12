@@ -51,12 +51,12 @@
   // ======================================================
   "terminal.integrated.defaultProfile.linux": "bash",
   "terminal.integrated.automationProfile.linux": {
-    "path": "/usr/bin/bash",
+    "path": "/bin/bash",
     "args": ["-l"]
   },
   "terminal.integrated.profiles.linux": {
     "bash": {
-      "path": "/usr/bin/bash",
+      "path": "/bin/bash",
       "args": ["-l"]
     }
   },

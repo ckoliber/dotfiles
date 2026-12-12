@@ -44,7 +44,7 @@ bindings = [
 {%- if os() == "windows" %}
 program = 'C:\Program Files\Git\bin\bash.exe'
 {%- elif os() == "linux" %}
-program = "/usr/bin/bash"
+program = "/bin/bash"
 {%- elif os() == "osx" %}
 program = "/opt/homebrew/bin/bash"
 {%- endif %}

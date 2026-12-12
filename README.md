@@ -44,7 +44,7 @@ pkg install -y proot-distro
 pd install debian
 pd login debian -- bash -c 'apt-get update && apt-get install -y git curl ca-certificates; git clone https://github.com/ckoliber/dotfiles.git ~/dotfiles || git -C ~/dotfiles pull; bash ~/dotfiles/install.sh'
 curl -fsSLo ~/.termux/font.ttf --create-dirs https://github.com/ckoliber/dotfiles/raw/main/fonts/MesloLGMNerdFont-Regular.ttf && termux-reload-settings
-sed -i '/^alias debian=/d' ~/.bashrc 2>/dev/null; echo "alias debian='pd login debian --env BROWSER=$PREFIX/bin/termux-open-url'" >> ~/.bashrc
+sed -i '/^alias debian=/d' ~/.bashrc 2>/dev/null; echo "alias debian='pd login debian --env LANG=C.UTF-8 --env BROWSER=$PREFIX/bin/termux-open-url'" >> ~/.bashrc
 ```
 
 ### Codespaces and Dev Containers
