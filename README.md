@@ -36,10 +36,10 @@ To swap Command and Control, go to **System Settings → Keyboard → Modifier K
 
 ### Termux
 
-Sets up Debian in proot-distro and runs the Linux install inside it. Termux then always boots into Debian; open a Failsafe session to skip that.
+Sets up Debian in proot-distro and runs the Linux install inside it, then sets the Termux font. Termux then always boots into Debian; open a Failsafe session to skip that.
 
 ```bash
-pkg install -y proot-distro && { proot-distro login debian -- true 2>/dev/null || proot-distro install debian; } && proot-distro login debian -- bash -c 'apt-get update && apt-get install -y git curl ca-certificates && { git clone https://github.com/ckoliber/dotfiles.git ~/dotfiles || git -C ~/dotfiles pull; } && bash ~/dotfiles/install.sh' && { grep -qx 'exec proot-distro login debian' ~/.bashrc 2>/dev/null || echo 'exec proot-distro login debian' >> ~/.bashrc; }
+pkg install -y proot-distro && { proot-distro login debian -- true 2>/dev/null || proot-distro install debian; } && proot-distro login debian -- bash -c 'apt-get update && apt-get install -y git curl ca-certificates && { git clone https://github.com/ckoliber/dotfiles.git ~/dotfiles || git -C ~/dotfiles pull; } && bash ~/dotfiles/install.sh' && mkdir -p ~/.termux && cp "$PREFIX/var/lib/proot-distro/installed-rootfs/debian/root/dotfiles/fonts/MesloLGMNerdFont-Regular.ttf" ~/.termux/font.ttf && termux-reload-settings && { grep -qx 'exec proot-distro login debian' ~/.bashrc 2>/dev/null || echo 'exec proot-distro login debian' >> ~/.bashrc; }
 ```
 
 ### Codespaces and Dev Containers
