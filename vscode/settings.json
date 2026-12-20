@@ -88,6 +88,17 @@
   "go.toolsManagement.autoUpdate": true,
 
   // ======================================================
+  // C / C++
+  // ======================================================
+  "clangd.arguments": ["--query-driver=${userHome}/.platformio/packages/toolchain-*/bin/*-elf-g*"],
+  "[c]": {
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+  },
+  "[cpp]": {
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+  },
+
+  // ======================================================
   // Golang
   // ======================================================
   "[go]": {
@@ -181,6 +192,7 @@
   "workbench.editor.empty.hint": "hidden",
   "terminal.integrated.scrollback": 100000,
   "terminal.integrated.initialHint": false,
-  "python.createEnvironment.trigger": "off"
+  "python.createEnvironment.trigger": "off",
+  "explorer.confirmDragAndDrop": false
   // "telemetry.telemetryLevel": "all"
 }

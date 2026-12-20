@@ -2,15 +2,14 @@ alexlapwood.hyper-terminal-theme
 charliermarsh.ruff
 esbenp.prettier-vscode
 foxundermoon.shell-format
-gitlab.gitlab-workflow
 golang.go
 grafana.grafana-alloy
 grafana.vscode-jsonnet
 hashicorp.hcl
 hashicorp.terraform
 jkillian.custom-local-formatters
+llvm-vs-code-extensions.vscode-clangd
 mads-hartmann.bash-ide-vscode
-mineiros.terramate
 ms-azuretools.vscode-containers
 ms-python.debugpy
 ms-python.python
